@@ -47,3 +47,14 @@ class ProductionSettingsTests(SimpleTestCase):
         self.assertNotEqual(self.run_settings(DJANGO_ALLOWED_HOSTS='*').returncode, 0)
     def test_reject_unverified_tls(self):
         self.assertNotEqual(self.run_settings(PGSSLMODE='require').returncode, 0)
+
+    def test_custom_database_ca(self):
+        result = self.run_python(
+            'from config import production as p; assert p.DATABASES["default"]["OPTIONS"]["sslrootcert"] == "/tmp/provider-ca.pem"',
+            PGSSLROOTCERT='/tmp/provider-ca.pem')
+        self.assertEqual(result.returncode, 0, result.stderr.decode())
+
+    def test_reject_other_unverified_modes(self):
+        for mode in ('disable', 'allow', 'prefer', 'verify-ca'):
+            with self.subTest(mode=mode):
+                self.assertNotEqual(self.run_settings(PGSSLMODE=mode).returncode, 0)
