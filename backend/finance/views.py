@@ -111,6 +111,7 @@ class FeeItemSerializer(serializers.ModelSerializer):
     class Meta:
         model = FeeItem
         fields = '__all__'
+        extra_kwargs = {'amount_minor': {'min_value': 1, 'max_value': 10**12}}
 
     def validate_currency(self, value):
         return value.upper()

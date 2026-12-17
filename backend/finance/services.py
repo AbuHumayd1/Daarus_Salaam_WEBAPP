@@ -46,7 +46,7 @@ def recalc(invoice):
 
 
 def _lock(invoice):
-    return Invoice.objects.select_for_update().select_related('application', 'user').get(pk=invoice.pk)
+    return Invoice.objects.select_for_update(of=('self',)).select_related('application', 'user').get(pk=invoice.pk)
 
 
 def _create_invoice(user, lines, currency, kind='tuition', application=None, due_date=None, issued_by=None):

@@ -49,7 +49,7 @@ def move(application, new_status, actor, kind, message='', visible=True):
 
 
 def lock(application):
-    return Application.objects.select_for_update().select_related('programme', 'applicant').get(pk=application.pk)
+    return Application.objects.select_for_update(of=('self',)).select_related('programme', 'applicant').get(pk=application.pk)
 
 
 # ---- Applicant -------------------------------------------------------------------------------
