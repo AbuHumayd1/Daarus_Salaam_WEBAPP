@@ -12,3 +12,6 @@ export const programmeResources:Record<string,ProgrammeResources>={
  'quran':{},
  'islamic-studies':{}
 };
+
+export const slugs=['beginner-arabic','arabic','quran','islamic-studies'];
+export const programmeTopics=[['Foundational vocabulary','Reading fluency','Pronunciation'],['Nahwu','Sarf','Balaghah'],['Memorization','Tajweed','Revision'],['Aqeedah','Fiqh','Tafseer','Hadith','Seerah']];
