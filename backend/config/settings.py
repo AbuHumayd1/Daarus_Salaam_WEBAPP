@@ -97,3 +97,6 @@ PAYSTACK_CALLBACK_URL = os.environ.get('PAYSTACK_CALLBACK_URL', FRONTEND_BASE_UR
 if PAYSTACK_SECRET_KEY.startswith('sk_live_') and not PAYSTACK_ALLOW_LIVE:
     raise ImproperlyConfigured('Live Paystack keys are refused unless PAYSTACK_ALLOW_LIVE=true is set deliberately')
 DEFAULT_CURRENCY = 'NGN'
+
+# Online applications stay closed until the owner has approved the admissions policy (docs/foundation.md).
+ADMISSIONS_ENABLED = os.environ.get('ADMISSIONS_ENABLED', 'false').lower() == 'true'
