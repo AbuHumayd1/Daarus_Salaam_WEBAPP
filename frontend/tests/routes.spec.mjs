@@ -39,8 +39,9 @@ test.describe('metadata', () => {
     const descriptions = new Set();
     for (const path of ROUTES) {
       await page.goto(path);
-      // Head tags are written by an effect after render; wait until the route's own tags have landed (WebKit can read them early).
-      await expect.poll(() => page.evaluate(() => document.title === document.querySelector('meta[property="og:title"]')?.getAttribute('content')), {message: path}).toBe(true);
+      // Head tags are written by an effect after render, and index.html ships home-page defaults, so wait for this route's canonical URL
+      // and a title that matches og:title before reading (WebKit can read the defaults early).
+      await expect.poll(() => page.evaluate(() => [document.querySelector('link[rel="canonical"]')?.getAttribute('href'), document.title === document.querySelector('meta[property="og:title"]')?.getAttribute('content')]), {message: path}).toEqual([ORIGIN + path, true]);
       const title = await page.title();
       const description = await meta(page, 'meta[name="description"]');
       expect(title.length, path).toBeGreaterThan(8);
