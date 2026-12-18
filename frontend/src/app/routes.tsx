@@ -1,3 +1,4 @@
+import {DEMO} from '../demo/flag';
 import {lazy, type ComponentType, type ReactNode} from 'react';
 import Home from '../pages/Home';
 import NotFound from '../pages/NotFound';
@@ -14,6 +15,8 @@ const Admissions = lazy(() => import('../pages/Admissions'));
 const Support = lazy(() => import('../pages/Support'));
 const Auth = lazy(() => import('../pages/auth/Auth'));
 const named = <T extends Record<string, ComponentType<any>>>(load: () => Promise<T>, name: keyof T) => lazy(async () => ({default: (await load())[name] as ComponentType<any>}));
+const DemoGuide = __DEMO_BUILD__ ? lazy(() => import('../demo/DemoGuide')) : null;
+const DemoCheckout = __DEMO_BUILD__ ? lazy(() => import('../demo/DemoCheckout')) : null;
 const Guard = named(() => import('../components/Guard'), 'Guard');
 const A = (name: 'ApplicantHome' | 'NewApplication' | 'ProfilePage' | 'ApplicationPage') => named(() => import('../pages/portal/Applicant'), name);
 const P = (name: 'InvoiceList' | 'InvoicePage' | 'PaymentReturn' | 'ReceiptPage') => named(() => import('../pages/portal/Payments'), name);
@@ -68,6 +71,10 @@ export const routes: RouteDef[] = [
   support('policies', 'Academic and admissions policies', 'Pre-launch academic and admissions information. Full institutional policies are pending approval.'),
   support('privacy', 'Privacy information', 'How the Daarus Salaam public website treats personal information before online registration opens.'),
   support('terms', 'Website terms of use', 'Terms of use for the Daarus Salaam public website. Enrolment and payment terms are pending approval.'),
+  ...(__DEMO_BUILD__ && DEMO && DemoGuide && DemoCheckout ? [
+    {path: '/demo', meta: () => priv('Demonstration guide'), element: () => <DemoGuide/>} as RouteDef,
+    portal('/portal/demo-checkout', 'Demo checkout', () => <DemoCheckout/>),
+  ] : []),
   auth('/login', 'Sign in', 'login'),
   auth('/register', 'Create an account', 'register'),
   auth('/forgot-password', 'Reset your password', 'forgot'),

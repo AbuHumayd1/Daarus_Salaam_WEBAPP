@@ -29,3 +29,13 @@ Scope: public-site audit (1G), authentication and RBAC (2), academic structure (
 5. Backend host and database endpoint (TLS verification approach); first system administrator account.
 6. Confirmation of the content claims listed in `docs/phase-1.md`.
 7. Official logo, approved imagery, programme videos and syllabi (not fabricated).
+
+## Preview-only demonstration mode
+Purpose: let the owner inspect every Phase 2–5 screen from a phone without a backend or credentials.
+
+- Mock API and synthetic data live in `frontend/src/demo/` (all names, emails, references and amounts are invented; state is kept in the browser tab's `sessionStorage` and can be reset from the demo bar).
+- It is compiled in only when `vite.config.mjs` decides so: a Cloudflare Pages build of a branch other than `main` (`CF_PAGES_BRANCH`), or `VITE_DEMO_MODE=true`. A build for the production branch with `VITE_DEMO_MODE=true` fails. Production builds contain none of the demo code (checked in CI by grepping `dist/`).
+- Second guard at runtime (`src/demo/flag.ts`): even a demo build refuses to run on `daarus-salaam-webapp.pages.dev` or any host other than `localhost`, `127.0.0.1` and other `*.pages.dev` hosts (tested).
+- The real authentication and authorisation code is unchanged. In demo mode the HTTP layer is replaced by the mock, which enforces the same permission names so role restrictions can be seen; it proves nothing about the real backend.
+- Entry points: `/demo` (guide with direct links, each opening a screen as the role it needs via `?demo_role=`), the bottom demo bar (role switcher, reset), and demo sign-in accounts shown on the sign-in page. Payment uses a clearly labelled demo checkout page; no money moves and no card data is requested.
+- Tests: `npm run test:demo` (Playwright, demo build, including widths 320–1920 in both themes).

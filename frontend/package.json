@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "test": "playwright test"
+    "test": "playwright test",
+    "test:demo": "playwright test -c playwright.demo.config.mjs"
   },
   "dependencies": {
     "react": "19.1.1",

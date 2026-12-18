@@ -1,4 +1,5 @@
-import {Suspense} from 'react';
+import {lazy, Suspense} from 'react';
+import {DEMO} from '../demo/flag';
 import {ErrorBoundary} from '../components/ErrorBoundary';
 import {HomeFooter, PageFooter} from '../components/Footer';
 import {Main} from '../components/Main';
@@ -10,6 +11,9 @@ import {AuthProvider} from '../lib/auth';
 import {RouterProvider, useLocation} from '../lib/router';
 import NotFound from '../pages/NotFound';
 import {notFoundMeta, resolveRoute} from './routes';
+
+/** Demo-only chrome; the literal build flag lets bundlers remove it entirely from production builds. */
+const DemoBar = __DEMO_BUILD__ ? lazy(() => import('../demo/DemoBar')) : null;
 
 function Loading() {
   return <Main className="shell section" ><p className="loading" aria-live="polite">Loading…</p></Main>;
@@ -36,5 +40,5 @@ function Screen() {
 }
 
 export function App() {
-  return <RouterProvider><AuthProvider><Screen/></AuthProvider></RouterProvider>;
+  return <RouterProvider><AuthProvider><Screen/>{__DEMO_BUILD__ && DEMO && DemoBar && <Suspense fallback={null}><DemoBar/></Suspense>}</AuthProvider></RouterProvider>;
 }

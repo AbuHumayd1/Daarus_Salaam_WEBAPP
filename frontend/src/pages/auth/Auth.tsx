@@ -3,6 +3,7 @@ import {ErrorNote, Field} from '../../components/Form';
 import {Main} from '../../components/Main';
 import {ApiError, apiConfigured, post} from '../../lib/api';
 import {useAuth} from '../../lib/auth';
+import {DEMO} from '../../demo/flag';
 import {Link, useLocation, useRouter} from '../../lib/router';
 
 export type AuthKind = 'login' | 'register' | 'forgot' | 'reset' | 'activate' | 'verify';
@@ -52,6 +53,7 @@ function Login() {
   useEffect(() => { if (user) navigate(safeNext(search) ?? user.dashboard, {replace: true}); }, [user, search, navigate]);
   return (
     <Shell title="Sign in" intro="Sign in to continue your application or open your portal.">
+      {__DEMO_BUILD__ && DEMO && <p className="notice" role="note">Demonstration: sign in with <code>applicant@demo.test</code>, <code>admissions@demo.test</code>, <code>finance@demo.test</code> or <code>admin@demo.test</code>, password <code>demo-password</code>. Or use the role switcher below.</p>}
       <form onSubmit={form.run} noValidate>
         <Field label="Email address">{p => <input {...p} type="email" autoComplete="username" required value={email} onChange={e => setEmail(e.target.value)}/>}</Field>
         <Field label="Password">{p => <input {...p} type="password" autoComplete="current-password" required value={password} onChange={e => setPassword(e.target.value)}/>}</Field>

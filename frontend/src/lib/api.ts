@@ -3,8 +3,11 @@
  * The token is kept in sessionStorage by default (cleared when the tab closes); "remember me" uses localStorage.
  * Storage can be unavailable (private windows, blocked storage), so every access is guarded and falls back to memory.
  */
+import {DEMO} from '../demo/flag';
+
 export const API_BASE: string = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/+$/, '') ?? '';
-export const apiConfigured = API_BASE !== '';
+/** In demonstration mode a built-in mock stands in for the API; nothing leaves the browser. */
+export const apiConfigured = DEMO || API_BASE !== '';
 
 const KEY = 'ds_session';
 let memoryToken: string | null = null;
@@ -51,6 +54,10 @@ export const setUnauthorisedHandler = (fn: (() => void) | null) => { onUnauthori
 const withSlash = (path: string) => { const [base, query] = path.split('?'); return (base.endsWith('/') ? base : base + '/') + (query ? '?' + query : ''); };
 
 export async function request<T>(method: string, path: string, body?: unknown, options: {auth?: boolean} = {}): Promise<T> {
+  if (__DEMO_BUILD__ && DEMO) {
+    const {demoRequest} = await import('../demo/server');
+    return demoRequest<T>(method, path, body, getToken());
+  }
   if (!apiConfigured) throw new ApiError(0, 'The online service is not available in this preview.');
   const headers: Record<string, string> = {Accept: 'application/json'};
   const token = getToken();

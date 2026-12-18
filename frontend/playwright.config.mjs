@@ -8,6 +8,7 @@ if (!process.env.PW_SKIP_WEBKIT) projects.push({name: 'webkit', use: {browserNam
 
 export default defineConfig({
   testDir: './tests',
+  testIgnore: /demo\.spec/, // demonstration-mode tests run from playwright.demo.config.mjs against a demo build
   fullyParallel: true,
   // One CI retry absorbs rare WebKit/dev-server start-up flakes ("WebKit encountered an internal error"); retried passes are reported as flaky, not hidden.
   retries: process.env.CI ? 1 : 0,
