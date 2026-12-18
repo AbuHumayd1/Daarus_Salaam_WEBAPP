@@ -9,6 +9,8 @@ if (!process.env.PW_SKIP_WEBKIT) projects.push({name: 'webkit', use: {browserNam
 export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
+  // One CI retry absorbs rare WebKit/dev-server start-up flakes ("WebKit encountered an internal error"); retried passes are reported as flaky, not hidden.
+  retries: process.env.CI ? 1 : 0,
   projects,
   use: {baseURL: 'http://127.0.0.1:4173'},
   webServer: {command: 'VITE_API_BASE_URL=http://api.test npm run dev -- --host 127.0.0.1 --port 4173 --strictPort', url: 'http://127.0.0.1:4173', reuseExistingServer: false},
