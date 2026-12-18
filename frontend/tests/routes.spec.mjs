@@ -39,6 +39,8 @@ test.describe('metadata', () => {
     const descriptions = new Set();
     for (const path of ROUTES) {
       await page.goto(path);
+      // Head tags are written by an effect after render; wait until the route's own tags have landed (WebKit can read them early).
+      await expect.poll(() => page.evaluate(() => document.title === document.querySelector('meta[property="og:title"]')?.getAttribute('content')), {message: path}).toBe(true);
       const title = await page.title();
       const description = await meta(page, 'meta[name="description"]');
       expect(title.length, path).toBeGreaterThan(8);
@@ -101,6 +103,7 @@ test.describe('links and resources', () => {
     }
     for (const [path, id] of hashes) {
       await page.goto(path);
+      await expect(page.getByRole('heading', {level: 1}).first(), path).toBeVisible();
       await expect(page.locator('#' + id), path + '#' + id).toHaveCount(1);
     }
   });
