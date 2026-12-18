@@ -16,3 +16,20 @@ Required environment variables:
 Before provisioning, verify the provider's private endpoint certificate chain and hostname. Prefer private connectivity with `sslmode=verify-full` and a trusted CA via `PGSSLROOTCERT` where supported. If private verification is unavailable, evaluate a verified external endpoint with restricted network access and explicit owner approval; never weaken TLS verification. No endpoint choice is approved yet.
 
 Before deployment, verify that the trusted TLS proxy overwrites client-supplied X-Forwarded-Proto and that direct origin access is restricted. The current health endpoint is liveness only; add database readiness before backend release. Hosted TLS, proxy and readiness validation are release gates, not claims of completed testing.
+
+## Configuration added in Phases 2–5
+
+Additional environment variables for the backend (none have production values committed; all are optional in development):
+
+- `CORS_ALLOWED_ORIGINS` comma-separated frontend origins (e.g. the Cloudflare Pages URL). Default: none.
+- `FRONTEND_BASE_URL` used in emailed links and as the default Paystack callback base.
+- `NUM_PROXIES` number of trusted proxies for client-IP detection used by rate limits (0 by default; set to the real proxy depth in production).
+- `AUTH_SESSION_IDLE_SECONDS`, `AUTH_SESSION_MAX_SECONDS` session lifetimes.
+- `EMAIL_BACKEND` (console by default), `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `EMAIL_USE_TLS`, `DEFAULT_FROM_EMAIL`. No email provider has been chosen.
+- `ADMISSIONS_ENABLED` master switch, **false by default**. Leave false until the owner approves admissions policy and guardian requirements.
+- `PAYSTACK_SECRET_KEY` (test key only), `PAYSTACK_CALLBACK_URL`, `PAYSTACK_BASE_URL`. A live key (`sk_live_`) is refused at start-up unless `PAYSTACK_ALLOW_LIVE=true`, which must not be set without owner approval.
+- Frontend: `VITE_API_BASE_URL` (API origin, no trailing slash). When unset the account screens are hidden and the site behaves as the static public site.
+
+First administrator: `python manage.py create_system_admin --email <address>` (password from `DJANGO_ADMIN_PASSWORD` or an interactive prompt). Optional draft programmes: `python manage.py seed_initial_programmes` (creates four unpublished drafts without invented content). Stale payment settlement: `python manage.py settle_stale_payments`.
+
+Paystack webhook URL to register in the Paystack dashboard (test mode): `<API origin>/api/v1/finance/webhooks/paystack/`.

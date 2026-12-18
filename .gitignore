@@ -8,3 +8,6 @@ __pycache__/
 !.env.example
 *.sqlite3
 coverage/
+test-results/
+playwright-report/
+frontend/dist-demo/
