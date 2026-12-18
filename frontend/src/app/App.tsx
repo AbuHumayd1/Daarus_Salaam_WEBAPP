@@ -6,6 +6,7 @@ import {Navbar} from '../components/Navbar';
 import {PageEffects} from '../components/PageEffects';
 import {SkipLink} from '../components/SkipLink';
 import {Meta} from '../lib/meta';
+import {AuthProvider} from '../lib/auth';
 import {RouterProvider, useLocation} from '../lib/router';
 import NotFound from '../pages/NotFound';
 import {notFoundMeta, resolveRoute} from './routes';
@@ -35,5 +36,5 @@ function Screen() {
 }
 
 export function App() {
-  return <RouterProvider><Screen/></RouterProvider>;
+  return <RouterProvider><AuthProvider><Screen/></AuthProvider></RouterProvider>;
 }

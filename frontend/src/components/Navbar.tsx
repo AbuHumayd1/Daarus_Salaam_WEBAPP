@@ -1,5 +1,7 @@
 import {useEffect, useRef, useState} from 'react';
-import {Link, useLocation} from '../lib/router';
+import {apiConfigured} from '../lib/api';
+import {useAuth} from '../lib/auth';
+import {Link, useLocation, useRouter} from '../lib/router';
 import {Brand} from './Brand';
 import {ThemeToggle} from './ThemeToggle';
 
@@ -12,6 +14,8 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const {pathname, hash} = useLocation();
+  const {user, signOut} = useAuth();
+  const {navigate} = useRouter();
   useEffect(() => setOpen(false), [pathname, hash]);
   useEffect(() => {
     if (!open) return;
@@ -34,6 +38,12 @@ export function Navbar() {
         </div>
         <nav id="navigation" className={open ? 'open' : ''} aria-label="Main navigation">
           {navLinks.map(([label, href]) => <Link key={href} href={href} aria-current={current(href)}>{label}</Link>)}
+          {apiConfigured && (user
+            ? <>
+                <Link href={user.dashboard} aria-current={current(user.dashboard)}>My portal</Link>
+                <button type="button" className="nav-button" onClick={() => { void signOut().then(() => navigate('/')); }}>Sign out</button>
+              </>
+            : <Link href="/login" aria-current={current('/login')}>Sign in</Link>)}
           <Link className="button" href="/admissions" aria-current={current('/admissions')}>Admissions</Link>
         </nav>
       </div>

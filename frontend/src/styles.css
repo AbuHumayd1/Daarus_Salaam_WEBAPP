@@ -56,3 +56,20 @@ footer .three p a{display:inline-flex;align-items:center;min-height:44px}
 @supports not (height:100dvh){nav.open{max-height:calc(100vh - 96px)}}
 @media(hover:none){a:hover{text-decoration:none}}
 noscript p{margin:0}
+
+/* ---- Phases 2–5: accounts, applications, payments, staff screens ---- */
+.auth-shell{display:flex;justify-content:center}.auth-card{width:100%;max-width:480px}.auth-title{font-size:clamp(28px,6vw,40px);margin-top:0}.auth-links{font-size:14px;margin-top:20px}.auth-links a,.panel a:not(.button){color:var(--accent);text-decoration:underline}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}.field label{font-weight:700;font-size:14px}.field small{color:var(--muted);font-size:13px}.field .field-error{color:#B3261E}:root[data-theme=dark] .field .field-error,:root[data-theme=dark] .form-error{color:#FFB4AB}
+.field :is(input,select,textarea){font:inherit;font-size:16px;min-height:44px;padding:10px 12px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--ink);width:100%;max-width:100%}.field textarea{min-height:110px;resize:vertical}.field :is(input,select,textarea):focus-visible{outline:3px solid var(--focus);outline-offset:2px}.field [aria-invalid=true]{border-color:#B3261E}
+.check{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-size:14px}.check input{width:20px;height:20px}
+.form-error{color:#B3261E;font-weight:600;margin:0 0 16px}.form-ok{color:var(--accent);font-weight:600}.form-narrow{max-width:560px}
+.button:disabled{opacity:.55;cursor:not-allowed}.outline-button{background:transparent;color:var(--accent);border-color:var(--accent)}.actions-row{display:flex;flex-wrap:wrap;gap:10px}
+.nav-button{background:none;border:0;color:inherit;font:inherit;text-transform:inherit;letter-spacing:inherit;cursor:pointer;min-height:44px;padding:0 4px}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid var(--border);background:var(--soft);font-size:13px;font-weight:700}.badge-approved,.badge-enrolled{border-color:var(--accent)}.badge-rejected,.badge-withdrawn{opacity:.8}
+.muted{color:var(--muted);font-size:14px}.card-title{font:600 24px/1.2 'EB Garamond',Georgia,serif;margin:8px 0 12px}.plain-list{padding-left:20px}.plain-list li{margin-bottom:8px}
+.table-wrap{overflow-x:auto;max-width:100%}.data-table{width:100%;border-collapse:collapse;font-size:14px}.data-table :is(th,td){text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}.data-table .num{text-align:right;white-space:nowrap}.data-table tfoot th,.data-table tfoot td{font-weight:800}
+.facts-list{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px}.facts-list dt{font-weight:700}.facts-list dd{margin:0;overflow-wrap:anywhere}
+.history{list-style:none;padding:0;margin:0}.history li{border-left:2px solid var(--border);padding:0 0 14px 12px}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;max-width:640px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:760px){.facts-list{grid-template-columns:1fr}}
+@media print{header,footer,.no-print,.skip-link{display:none!important}}
